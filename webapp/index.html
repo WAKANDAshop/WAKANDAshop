@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b18">
+  <meta name="description" content="Каталог магазина WAKANDA в Telegram">
+  <title>Каталог — WAKANDA</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <img
+        class="brand-logo"
+        src="assets/images/wakanda_shop.jpg"
+        alt="Логотип магазина WAKANDA: фиолетовое облако и пантера"
+        width="52"
+        height="52"
+      >
+      <div class="brand-copy">
+        <p class="brand-name">WAKANDA</p>
+        <p class="brand-tagline">Магазин в Telegram</p>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="catalogView" class="view" aria-labelledby="catalog-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">WAKANDA</p>
+            <h1 id="catalog-title">Каталог</h1>
+          </div>
+          <span class="delivery-note">Своя доставка по Кыргызстану</span>
+        </div>
+
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Поиск по названию или варианту" autocomplete="off">
+        </label>
+        <div id="categoryFilters" class="category-filters" aria-label="Категории товаров"></div>
+        <div id="productGrid" class="product-grid" aria-live="polite">
+          <div class="state-card"><span class="spinner" aria-hidden="true"></span><p>Загружаем каталог…</p></div>
+        </div>
+
+        <footer class="app-footer">
+          <a class="agreement-link" href="agreement.html">Пользовательское соглашение</a>
+        </footer>
+      </section>
+
+      <section id="cartView" class="view" aria-labelledby="cart-title" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Ваш выбор</p>
+            <h1 id="cart-title">Корзина</h1>
+          </div>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div id="cartSummary" class="cart-summary" hidden></div>
+        <p class="cart-note">Пока можно собрать корзину. Оформление заказа подключим позже.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Разделы магазина">
+      <button id="catalogTab" class="nav-item is-active" type="button" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">▦</span><span>Каталог</span>
+      </button>
+      <button id="cartTab" class="nav-item" type="button">
+        <span class="nav-icon" aria-hidden="true">🛒</span><span>Корзина</span>
+        <span id="cartCount" class="cart-count" hidden>0</span>
+      </button>
+    </nav>
+
+    <div id="productDialog" class="overlay" hidden>
+      <section class="product-sheet" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <header class="sheet-header">
+          <div>
+            <h2 id="dialogTitle"></h2>
+            <p id="dialogDescription" class="sheet-description"></p>
+          </div>
+          <button id="closeDialog" class="icon-button" type="button" aria-label="Закрыть">×</button>
+        </header>
+        <div class="sheet-body">
+          <h3>Выберите вариант</h3>
+          <div id="variantList" class="variant-list"></div>
+        </div>
+        <footer class="sheet-actions">
+          <button id="addToCartButton" class="button button-secondary" type="button" disabled>В корзину</button>
+          <button id="goToCartButton" class="button button-primary" type="button" disabled>Добавить и открыть корзину</button>
+        </footer>
+      </section>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
